@@ -22,3 +22,25 @@ Initial alert data:
 - **Initial EDR status:** No malware detection
 
 At this stage, the activity was classified as **Suspicious — Continue Investigation** rather than immediately confirmed as malicious.
+## Initial Triage
+
+The initial alert showed five failed authentication attempts (Event ID 4625) followed by a successful authentication (Event ID 4624).
+
+This pattern was considered suspicious because repeated failed authentication attempts followed by a successful login may indicate either legitimate user error or an attempt to gain unauthorized access.
+
+The successful authentication used **Logon Type 10 (RemoteInteractive)**, indicating an RDP session.
+
+At this stage, there was not enough evidence to confirm malicious activity.
+
+### Initial Analyst Decision
+
+**Status:** Suspicious — Continue Investigation
+
+The following checks were identified as the next investigation steps:
+
+- Verify whether the activity occurred during the user's normal working hours.
+- Investigate the source IP address and determine whether it belongs to the corporate network or VPN infrastructure.
+- Compare the source location with the user's previous login activity.
+- Review additional authentication events around the same timeframe.
+- Review EDR telemetry and process activity following the successful RDP session.
+- Determine whether the user can confirm the remote login.
