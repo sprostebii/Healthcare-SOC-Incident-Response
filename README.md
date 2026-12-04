@@ -211,3 +211,47 @@ Depending on organizational procedures and analyst permissions:
 - Revoke active sessions or authentication tokens when appropriate.
 - Preserve logs and endpoint telemetry.
 - Continue investigation to determine the full scope of the incident.
+## Conclusion
+
+This investigation began with multiple failed authentication attempts followed by a successful RDP login.
+
+The authentication pattern alone was not sufficient to confirm malicious activity. Additional context showed that the successful session originated from an unusual foreign IP address that was not associated with the corporate VPN infrastructure.
+
+Post-login endpoint activity included system and network discovery commands, increasing the level of suspicion.
+
+Based on the correlation of authentication, network, and endpoint evidence, the incident was escalated as a **potential account compromise**.
+
+The investigation demonstrates the importance of correlating multiple data sources rather than making a decision based on a single alert or indicator.
+
+## Skills Demonstrated
+
+- Windows Security Event Log analysis
+- Event ID 4624 and 4625 investigation
+- RDP / Logon Type 10 analysis
+- SIEM alert triage
+- EDR telemetry analysis
+- Process and command-line investigation
+- IP and authentication context analysis
+- Incident timeline reconstruction
+- Scope investigation
+- SOC Tier 1 escalation decision-making
+- Incident containment planning
+- SOC playbook development
+
+## What I Learned
+
+This exercise reinforced several important SOC investigation principles:
+
+- Multiple failed logons followed by a successful login are suspicious, but do not automatically confirm an attack.
+- Logon Type 10 indicates a RemoteInteractive session and provides important context when investigating RDP activity.
+- An IP address does not need to have a known malicious reputation to be relevant to an investigation.
+- Legitimate Windows commands such as `whoami` and `ipconfig /all` can become suspicious when analyzed in the context of surrounding activity.
+- Authentication, endpoint, network, and user context should be correlated before making an escalation decision.
+- A Tier 1 analyst should distinguish between evidence, suspicion, and confirmed compromise.
+- Containment actions should follow organizational procedures and preserve evidence for further investigation.
+
+## Final Incident Classification
+
+**Status:** Escalated  
+**Classification:** Potential Account Compromise  
+**Confirmed Compromise:** No — further investigation required
