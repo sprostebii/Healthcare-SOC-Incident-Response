@@ -84,3 +84,37 @@ Both commands are legitimate Windows utilities. However, their execution immedia
 - Review additional authentication events around the same timeframe.
 - Review EDR telemetry and process activity following the successful RDP session.
 - Determine whether the user can confirm the remote login.
+## Incident Timeline
+
+| Time | Event | Observation |
+|---|---|---|
+| 09:12:04 | Event ID 4625 | Failed RDP authentication |
+| 09:12:11 | Event ID 4625 | Failed RDP authentication |
+| 09:12:18 | Event ID 4625 | Failed RDP authentication |
+| 09:12:25 | Event ID 4625 | Failed RDP authentication |
+| 09:12:33 | Event ID 4625 | Failed RDP authentication |
+| 09:13:02 | Event ID 4624 | Successful RDP authentication |
+| 09:14:21 | `cmd.exe` | `whoami` executed |
+| 09:14:34 | `cmd.exe` | `ipconfig /all` executed |
+
+## Analyst Assessment
+
+The investigation identified a combination of suspicious indicators:
+
+- Multiple failed RDP authentication attempts were followed by a successful login.
+- The successful login originated from an IP address geolocated in the Netherlands.
+- The source IP was not associated with the corporate VPN infrastructure.
+- Previous login activity for the user had only been observed from Israel.
+- System and network discovery commands were executed shortly after the successful RDP session.
+
+The foreign IP address did not have a known malicious reputation, and the login occurred during the employee's normal working hours. These factors were considered during the investigation but were not sufficient to explain the anomalous activity.
+
+## Escalation Decision
+
+**Decision: Escalate to SOC Tier 2 / Incident Response**
+
+The incident should be escalated because the correlation between the anomalous RDP authentication and immediate post-login discovery activity increases the likelihood of unauthorized access.
+
+At this stage, the activity should be treated as a **potential account compromise**.
+
+The available evidence is not sufficient to state with certainty that the account has been compromised. Additional investigation and user verification are required.
