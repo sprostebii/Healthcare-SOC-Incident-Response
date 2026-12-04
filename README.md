@@ -39,6 +39,46 @@ At this stage, there was not enough evidence to confirm malicious activity.
 The following checks were identified as the next investigation steps:
 
 - Verify whether the activity occurred during the user's normal working hours.
+  ## Investigation Findings
+
+Further investigation provided additional context about the authentication activity.
+
+### User Context
+
+- **User:** `m.cohen`
+- **Department:** Radiology
+- **Normal working hours:** 07:00–16:00
+- **Successful RDP login:** 09:13
+
+The login occurred during the user's normal working hours. Therefore, the login time alone was not considered suspicious.
+
+### Source IP Analysis
+
+The source IP `185.73.44.19` was investigated.
+
+Findings:
+
+- **Geolocation:** Netherlands
+- **Corporate/VPN IP:** No
+- **Previous login activity for the user:** Israel only
+- **Known malicious reputation:** None identified
+
+Although the IP address had no known malicious reputation, the source was unusual for this user and was not associated with the organization's corporate VPN infrastructure.
+
+### Post-Login Endpoint Activity
+
+Shortly after the successful RDP session, the following commands were observed on `MED-PC-17`:
+
+| Time | Process | Command |
+|---|---|---|
+| 09:14:21 | `cmd.exe` | `whoami` |
+| 09:14:34 | `cmd.exe` | `ipconfig /all` |
+
+`whoami` can be used to identify the current user and security context.
+
+`ipconfig /all` can be used to enumerate detailed network configuration, including IP addressing, network interfaces, DNS servers, and gateway information.
+
+Both commands are legitimate Windows utilities. However, their execution immediately after an anomalous RDP login was considered suspicious and consistent with possible system and network discovery activity.
 - Investigate the source IP address and determine whether it belongs to the corporate network or VPN infrastructure.
 - Compare the source location with the user's previous login activity.
 - Review additional authentication events around the same timeframe.
