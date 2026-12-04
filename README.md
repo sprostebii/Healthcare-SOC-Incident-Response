@@ -118,3 +118,34 @@ The incident should be escalated because the correlation between the anomalous R
 At this stage, the activity should be treated as a **potential account compromise**.
 
 The available evidence is not sufficient to state with certainty that the account has been compromised. Additional investigation and user verification are required.
+## Containment Recommendations
+
+While the incident is being investigated, temporary containment measures should be considered to reduce the risk of further unauthorized activity.
+
+### Recommended Actions
+
+1. **Temporarily restrict the `m.cohen` account**
+   - Prevent additional remote authentication until the user's identity and activity are verified.
+   - Contact the employee through a trusted communication channel to confirm whether the RDP session was legitimate.
+
+2. **Block the suspicious source IP**
+   - Block `185.73.44.19` from connecting to the organization's remote access infrastructure while the investigation is ongoing.
+
+3. **Isolate the affected workstation**
+   - Isolate `MED-PC-17` from the network using EDR capabilities.
+   - Preserve endpoint visibility so that further process and activity analysis can continue.
+
+4. **Preserve investigation evidence**
+   - Retain relevant Windows Event Logs, SIEM alerts, authentication records, and EDR telemetry.
+   - Preserve the incident timeline for further investigation by SOC Tier 2 / Incident Response.
+
+5. **Investigate for additional activity**
+   - Search for other authentication attempts from the same source IP.
+   - Check whether the `m.cohen` account authenticated to other systems.
+   - Review endpoint activity for additional discovery, credential access, persistence, or lateral movement indicators.
+
+## Containment Rationale
+
+The goal of containment is to limit potential attacker access without destroying evidence required for further investigation.
+
+Because account compromise has not yet been confirmed, these actions should be coordinated with SOC Tier 2 / Incident Response and performed according to the organization's incident response procedures.
