@@ -149,3 +149,65 @@ While the incident is being investigated, temporary containment measures should 
 The goal of containment is to limit potential attacker access without destroying evidence required for further investigation.
 
 Because account compromise has not yet been confirmed, these actions should be coordinated with SOC Tier 2 / Incident Response and performed according to the organization's incident response procedures.
+## Healthcare SOC Heightened-Alert Playbook
+
+This playbook provides a basic SOC Tier 1 workflow for investigating suspicious remote authentication activity during a heightened cyber threat period.
+
+### Key Log Sources
+
+| Log Source | What to Review |
+|---|---|
+| Windows Security Logs | Event IDs 4624 and 4625, logon type, account, workstation, source address |
+| SIEM | Correlated authentication alerts, historical activity, related events |
+| EDR | Process tree, command-line activity, endpoint behavior |
+| VPN / Remote Access Logs | Source IP, user, authentication history, remote access activity |
+| Firewall / Network Logs | Connections to and from the affected endpoint |
+
+### Tier 1 Investigation Workflow
+
+1. **Review the authentication pattern**
+   - Compare failed and successful logons.
+   - Identify the account, workstation, source IP, and Logon Type.
+
+2. **Establish user context**
+   - Compare the event with normal working hours.
+   - Review previous login locations and authentication history.
+   - Determine whether the source is associated with approved VPN or corporate infrastructure.
+
+3. **Review endpoint activity**
+   - Examine the EDR process tree after the successful login.
+   - Review command-line activity.
+   - Look for discovery, credential access, persistence, or lateral movement indicators.
+
+4. **Determine scope**
+   - Search for additional authentication attempts from the same source IP.
+   - Determine whether the affected account accessed other systems.
+   - Check whether similar activity occurred on other endpoints.
+
+5. **Validate and escalate**
+   - Contact the user through a trusted channel when appropriate.
+   - Correlate authentication, endpoint, and network evidence.
+   - Escalate when multiple indicators suggest possible unauthorized access.
+
+### Escalation Criteria
+
+Escalation should be considered when one or more high-risk indicators or multiple correlated suspicious indicators are present, such as:
+
+- Successful remote authentication after repeated failures.
+- Authentication from an unusual or unexpected location.
+- Source IP not associated with approved corporate remote access infrastructure.
+- User denies initiating the session.
+- Suspicious post-login process or command-line activity.
+- Evidence of credential access, persistence, or lateral movement.
+- Similar activity affecting additional accounts or endpoints.
+
+### Containment Considerations
+
+Depending on organizational procedures and analyst permissions:
+
+- Restrict or disable the affected account.
+- Block suspicious remote access sources.
+- Isolate the affected endpoint through EDR.
+- Revoke active sessions or authentication tokens when appropriate.
+- Preserve logs and endpoint telemetry.
+- Continue investigation to determine the full scope of the incident.
